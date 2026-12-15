@@ -12,3 +12,5 @@ Projeto final da disciplina **Técnicas de Versionamento de Código** (IFRN), de
 ```bash
 python main.py
 ```
+## Testes
+Execute com: `python -m unittest discover -v`
