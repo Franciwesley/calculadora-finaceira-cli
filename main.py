@@ -38,7 +38,7 @@ def menu():
         elif opcao == "2":
             mostrar("Juros compostos", juros_compostos)
         elif opcao == "0":
-            print("Até logo!")
+            print("Encerrando a calculadora. Até logo!")
             break
         else:
             print("Opção inválida.\n")
