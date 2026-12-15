@@ -1,7 +1,46 @@
-def exibir_menu():
-    print("=== Calculadora Financeira CLI ===")
-    print("0 - Sair")
+from juros import juros_simples, juros_compostos
+
+
+def ler_numero(mensagem):
+    while True:
+        valor = input(mensagem).replace(",", ".")
+        try:
+            return float(valor)
+        except ValueError:
+            print("Valor inválido. Digite um número.")
+
+
+def mostrar(titulo, funcao):
+    capital = ler_numero("Capital inicial (R$): ")
+    taxa = ler_numero("Taxa de juros (% por período): ")
+    tempo = ler_numero("Tempo (períodos): ")
+    try:
+        juros, montante = funcao(capital, taxa, tempo)
+    except ValueError as erro:
+        print(f"Erro: {erro}\n")
+        return
+    print(f"\n{titulo}")
+    print(f"Juros: R$ {juros:.2f}")
+    print(f"Montante: R$ {montante:.2f}\n")
+
+
+def menu():
+    while True:
+        print("=== Calculadora Financeira ===")
+        print("1 - Juros simples")
+        print("2 - Juros compostos")
+        print("0 - Sair")
+        opcao = input("Escolha: ").strip()
+        if opcao == "1":
+            mostrar("Juros simples", juros_simples)
+        elif opcao == "2":
+            mostrar("Juros compostos", juros_compostos)
+        elif opcao == "0":
+            print("Até logo!")
+            break
+        else:
+            print("Opção inválida.\n")
 
 
 if __name__ == "__main__":
-    exibir_menu()
+    menu()
