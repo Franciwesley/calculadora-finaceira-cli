@@ -33,8 +33,9 @@ def menu():
         print("=== Calculadora Financeira ===")
         print("1 - Juros simples")
         print("2 - Juros compostos")
-        print("3 - Histórico")
-        print("0 - Sair do programa")
+	print("3 - Histórico")
+	print("0 - Encerrar")
+
         opcao = input("Escolha: ").strip()
         if opcao == "1":
             mostrar("Juros simples", juros_simples)
