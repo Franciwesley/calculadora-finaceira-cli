@@ -1,3 +1,5 @@
+""" Calculadora financeira CLI: menu interativo."""
+
 from juros import juros_simples, juros_compostos
 
 
