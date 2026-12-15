@@ -1,6 +1,7 @@
-""" Calculadora financeira CLI: menu interativo."""
+"""Calculadora financeira CLI: menu interativo."""
 
 from juros import juros_simples, juros_compostos
+from historico import registrar, exibir_historico
 
 
 def ler_numero(mensagem):
@@ -21,6 +22,7 @@ def mostrar(titulo, funcao):
     except ValueError as erro:
         print(f"Erro: {erro}\n")
         return
+    registrar(titulo, capital, taxa, tempo, juros, montante)
     print(f"\n{titulo}")
     print(f"Juros: R$ {juros:.2f}")
     print(f"Montante: R$ {montante:.2f}\n")
@@ -31,12 +33,15 @@ def menu():
         print("=== Calculadora Financeira ===")
         print("1 - Juros simples")
         print("2 - Juros compostos")
-        print("0 - Sair")
+        print("3 - Histórico")
+        print("0 - Sair do programa")
         opcao = input("Escolha: ").strip()
         if opcao == "1":
             mostrar("Juros simples", juros_simples)
         elif opcao == "2":
             mostrar("Juros compostos", juros_compostos)
+        elif opcao == "3":
+            exibir_historico()
         elif opcao == "0":
             print("Encerrando a calculadora. Até logo!")
             break
